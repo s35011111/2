@@ -1,9 +1,18 @@
+from unicodedata import category
+
 from src.classes import Category, Product
 
 product4 = Product('55" QLED 4K', "Фоновая подсветка", 123000.0, 7)
+product3 = Product("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5)
+product5 = Product("", "", 0.0, 0)
+category1 = Category(
+    "Телевизоры",
+    "Современный телевизор, который позволяет наслаждаться просмотром, станет вашим другом и помощником",
+    [product4],
+)
 
 
-def test_Product():
+def test_Product() -> None:
     obj = Product("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5)
     assert obj.name == "Samsung Galaxy S23 Ultra"
     assert obj.description == "256GB, Серый цвет, 200MP камера"
@@ -16,7 +25,7 @@ def test_Product():
     assert empty_obj.quantity == 0
 
 
-def test_Category():
+def test_Category() -> None:
     category_ = Category(
         "Телевизоры",
         "Современный телевизор, который позволяет наслаждаться просмотром, станет вашим другом и помощником",
@@ -29,16 +38,16 @@ def test_Category():
     )
     assert category_.products == '55" QLED 4K, 123000.0 руб. Остаток: 7 шт.\n'
     assert category_.product_count == 1
-    assert category_.category_count == 1
+    assert category_.category_count == 2
     empty_category = Category("", "", [])
     assert empty_category.name == ""
     assert empty_category.description == ""
 
     assert empty_category.product_count == 0
-    assert empty_category.category_count == 2
+    assert empty_category.category_count == 3
 
 
-def test_new_product():
+def test_new_product() -> None:
     product_dict = Product.new_product(
         {
             "name": "Samsung Galaxy S23 Ultra",
@@ -51,3 +60,20 @@ def test_new_product():
     assert product_dict.description == "256GB, Серый цвет, 200MP камера"
 
     assert product_dict.quantity == 5
+
+
+def test_product_str() -> None:
+    assert str(product3) == "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт."
+    assert str(product4) == '55" QLED 4K, 123000.0 руб. Остаток: 7 шт.'
+    assert str(product5) == ", 0.0 руб. Остаток: 0 шт."
+
+
+def test_category_str() -> None:
+    assert str(category1) == "Телевизоры, количество продуктов: 1 шт."
+
+
+def test_product_add() -> None:
+
+    assert product3 + product4 == 1761000.0
+    assert product3 + product5 == 900000.0
+    assert product5 + product4 == 861000.0

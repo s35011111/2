@@ -1,12 +1,15 @@
+from typing import Any, Union
+
+
 class Product:
-    def __init__(self, name, description, price, quantity):
+    def __init__(self: Any, name: str, description: str, price: float, quantity: int) -> None:
         self.name = name
         self.description = description
         self.__price = price
         self.quantity = quantity
 
     @classmethod
-    def new_product(cls, param):
+    def new_product(cls: Any, param: Any) -> Any:
         cls.name = param["name"]
         cls.description = param["description"]
         cls.__price = param["price"]
@@ -14,24 +17,33 @@ class Product:
         return cls
 
     @property
-    def price(self):
+    def price(self: Any) -> Union[float, Any]:
         return self.__price
 
     @price.setter
-    def price(self, new_price):
+    def price(self: Any, new_price: float) -> None:
         if new_price > 0:
             self.__price = new_price
         else:
             print("Цена не должна быть нулевая или отрицательная")
 
+    def __str__(self: Any) -> str:
+        return f"{self.name}, {self.__price} руб. Остаток: {self.quantity} шт."
+
+    def __add__(self: Any, other: Any) -> Union[float, Any]:
+        return self.__price * self.quantity + other.__price * other.quantity
+
 
 ########################################################################
+
+
 class Category:
 
     product_count = 0
     category_count = 0
 
-    def __init__(self, name, description, products):
+    def __init__(self: Any, name: str, description: str, products: list) -> None:
+
         self.name = name
         self.description = description
 
@@ -41,14 +53,35 @@ class Category:
         self.category_count_ = Category.category_count
         Category.category_count += 1
 
-    def add_product(self, product):
-        self.__products.append(product)
-        self.product_count += 1
+    def add_product(self: Any, product: list) -> None:
+        if isinstance(product, Product):
+            self.__products.append(product)
+            self.product_count += 1
 
     @property
-    def products(self):
+    def products(self: Any) -> str:
         res = ""
         for i in self.__products:
             temp_str = f"{i.name}, {i.price} руб. Остаток: {i.quantity} шт.\n"
             res += temp_str
         return res
+
+    def __str__(self: Any) -> str:
+        return f"{self.name}, количество продуктов: {self.product_count} шт."
+
+
+########################################################################
+class CategoryIterator:
+    def __init__(self: Any, category: Category) -> None:
+        self.category = category
+        self.index = 0
+
+    def __iter__(self: Any) -> Any:
+        return self
+
+    def __next__(self: Any) -> Union[Product, Any]:
+        if self.index < len(self.category.__products):
+            product = self.category.__products[self.index]
+            self.index += 1
+            return product
+        raise StopIteration
