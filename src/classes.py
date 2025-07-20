@@ -31,12 +31,51 @@ class Product:
         return f"{self.name}, {self.__price} руб. Остаток: {self.quantity} шт."
 
     def __add__(self: Any, other: Any) -> Union[float, Any]:
-        return self.__price * self.quantity + other.__price * other.quantity
+        if type(self) == type(other):
+            return self.__price * self.quantity + other.__price * other.quantity
+        else:
+            raise TypeError
 
 
 ########################################################################
+class Smartphone(Product):
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        efficiency: float,
+        model: str,
+        memory: int,
+        color: str,
+    ):
+        super().__init__(name, description, price, quantity)
+        self.efficiency = efficiency
+        self.model = model
+        self.memory = memory
+        self.color = color
 
 
+########################################################################
+class LawnGrass(Product):
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        country: str,
+        germination_period: str,
+        color: str,
+    ):
+        super().__init__(name, description, price, quantity)
+        self.country = country
+        self.germination_period = germination_period
+        self.color = color
+
+
+########################################################################
 class Category:
 
     product_count = 0
@@ -48,14 +87,16 @@ class Category:
         self.description = description
 
         self.__products = products
-        self.product_count = len(products)  #
+
+        self.product_count = len(products)
 
         self.category_count_ = Category.category_count
         Category.category_count += 1
+
         self.product_amount = self.total()
 
-    def add_product(self: Any, product: list) -> None:
-        if isinstance(product, Product):
+    def add_product(self: Any, product: Product) -> None:
+        if isinstance(product, Product) or issubclass(product, Product):  #
             self.__products.append(product)
             self.product_count += 1
 
