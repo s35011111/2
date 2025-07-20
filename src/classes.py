@@ -52,11 +52,18 @@ class Category:
 
         self.category_count_ = Category.category_count
         Category.category_count += 1
+        self.product_amount = self.total()
 
     def add_product(self: Any, product: list) -> None:
         if isinstance(product, Product):
             self.__products.append(product)
             self.product_count += 1
+
+    def total(self: Any) -> int:
+        res = 0
+        for i in self.__products:
+            res += i.quantity
+        return res
 
     @property
     def products(self: Any) -> str:
@@ -67,7 +74,7 @@ class Category:
         return res
 
     def __str__(self: Any) -> str:
-        return f"{self.name}, количество продуктов: {self.product_count} шт."
+        return f"{self.name}, количество продуктов: {self.product_amount} шт."
 
 
 ########################################################################

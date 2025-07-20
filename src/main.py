@@ -58,7 +58,7 @@ if __name__ == '__main__':
     print(str(category1))
 
     print(category1.products)
-    print(type(category1))
+    #print(type(category1))
 
     print(product1 + product2)
     print(product1 + product3)

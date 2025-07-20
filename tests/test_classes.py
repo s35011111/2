@@ -69,7 +69,7 @@ def test_product_str() -> None:
 
 
 def test_category_str() -> None:
-    assert str(category1) == "Телевизоры, количество продуктов: 1 шт."
+    assert str(category1) == "Телевизоры, количество продуктов: 7 шт."
 
 
 def test_product_add() -> None:
