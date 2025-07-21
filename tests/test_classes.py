@@ -1,3 +1,5 @@
+import pytest
+
 from src.classes import Category, LawnGrass, Product, Smartphone
 
 product4 = Product('55" QLED 4K', "Фоновая подсветка", 123000.0, 7)
@@ -8,19 +10,31 @@ category1 = Category(
     "Современный телевизор, который позволяет наслаждаться просмотром, станет вашим другом и помощником",
     [product4],
 )
+smartphone1 = Smartphone(
+    "Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5, 95.5, "S23 Ultra", 256, "Серый"
+)
+grass1 = LawnGrass("Газонная трава", "Элитная трава для газона", 500.0, 20, "Россия", "7 дней", "Зеленый")
+empty_obj = Product("", "", 0.0, 0)
 
 
 def test_Product() -> None:
     obj = Product("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5)
+
     assert obj.name == "Samsung Galaxy S23 Ultra"
     assert obj.description == "256GB, Серый цвет, 200MP камера"
     assert obj.price == 180000.0
     assert obj.quantity == 5
-    empty_obj = Product("", "", 0.0, 0)
     assert empty_obj.name == ""
     assert empty_obj.description == ""
     assert empty_obj.price == 0.0
     assert empty_obj.quantity == 0
+
+
+def test_product_pricesetter() -> None:
+    empty_obj.price = 10.0
+    assert str(empty_obj) == ", 10.0 руб. Остаток: 0 шт."
+    empty_obj.price = -10.0
+    assert str(empty_obj) == ", 10.0 руб. Остаток: 0 шт."
 
 
 def test_Category() -> None:
@@ -40,9 +54,14 @@ def test_Category() -> None:
     empty_category = Category("", "", [])
     assert empty_category.name == ""
     assert empty_category.description == ""
-
     assert empty_category.product_count == 0
     assert empty_category.category_count == 3
+
+
+def test_add_product() -> None:
+    category1.add_product(empty_obj)
+
+    assert category1.product_count == 2
 
 
 def test_new_product() -> None:
@@ -75,12 +94,12 @@ def test_product_add() -> None:
     assert product3 + product4 == 1761000.0
     assert product3 + product5 == 900000.0
     assert product5 + product4 == 861000.0
+    with pytest.raises(TypeError) as error:
+        smartphone1 + grass1
+    assert "TypeError" in str(error.value)
 
 
 def test_Smartphone() -> None:
-    smartphone1 = Smartphone(
-        "Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5, 95.5, "S23 Ultra", 256, "Серый"
-    )
     assert smartphone1.name == "Samsung Galaxy S23 Ultra"
     assert smartphone1.description == "256GB, Серый цвет, 200MP камера"
     assert smartphone1.price == 180000.0
@@ -92,7 +111,6 @@ def test_Smartphone() -> None:
 
 
 def test_LawnGrass() -> None:
-    grass1 = LawnGrass("Газонная трава", "Элитная трава для газона", 500.0, 20, "Россия", "7 дней", "Зеленый")
     assert grass1.name == "Газонная трава"
     assert grass1.description == "Элитная трава для газона"
     assert grass1.price == 500.0

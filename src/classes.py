@@ -34,7 +34,7 @@ class Product:
         if type(self) == type(other):
             return self.__price * self.quantity + other.__price * other.quantity
         else:
-            raise TypeError
+            raise TypeError("TypeError")
 
 
 ########################################################################
@@ -119,17 +119,3 @@ class Category:
 
 
 ########################################################################
-class CategoryIterator:
-    def __init__(self: Any, category: Category) -> None:
-        self.category = category
-        self.index = 0
-
-    def __iter__(self: Any) -> Any:
-        return self
-
-    def __next__(self: Any) -> Union[Product, Any]:
-        if self.index < len(self.category.__products):
-            product = self.category.__products[self.index]
-            self.index += 1
-            return product
-        raise StopIteration
