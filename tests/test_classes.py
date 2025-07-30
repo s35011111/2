@@ -1,3 +1,5 @@
+from typing import Any
+
 import pytest
 
 from src.classes import Category, LawnGrass, Product, Smartphone
@@ -118,3 +120,9 @@ def test_LawnGrass() -> None:
     assert grass1.country == "Россия"
     assert grass1.germination_period == "7 дней"
     assert grass1.color == "Зеленый"
+
+
+def test_ProductMixin(capsys: Any) -> None:
+    product2 = Product("Iphone 15", "512GB, Gray space", 210000.0, 8)
+    captured = capsys.readouterr()
+    assert captured.out == "Product(Iphone 15, 512GB, Gray space, 210000.0, 8)\n"

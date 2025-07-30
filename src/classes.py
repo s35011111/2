@@ -1,12 +1,45 @@
+from abc import ABC, abstractmethod
 from typing import Any, Union
 
 
-class Product:
+class BaseProduct(ABC):
+    @property
+    @abstractmethod
+    def price(self: Any) -> Union[float, Any]:
+        pass
+
+    @classmethod
+    @abstractmethod
+    def new_product(cls: Any, param: Any) -> Any:
+        pass
+
+    @abstractmethod
+    def __str__(self: Any) -> str:
+        pass
+
+    @abstractmethod
+    def __add__(self: Any, other: Any) -> Union[float, Any]:
+        pass
+
+
+########################################################################
+class ProductMixin:
+    def __init__(self: Any, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        print(f"{self.__repr__()}")
+
+    def __repr__(self: Any) -> str:
+        return f"{type(self).__name__}({getattr(self,'name','?')}, {getattr(self,'description','?')}, {getattr(self,'price','?')}, {getattr(self,'quantity','?')})"
+
+
+########################################################################
+class Product(ProductMixin, BaseProduct):
     def __init__(self: Any, name: str, description: str, price: float, quantity: int) -> None:
         self.name = name
         self.description = description
         self.__price = price
         self.quantity = quantity
+        super().__init__()
 
     @classmethod
     def new_product(cls: Any, param: Any) -> Any:
