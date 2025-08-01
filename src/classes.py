@@ -35,6 +35,8 @@ class ProductMixin:
 ########################################################################
 class Product(ProductMixin, BaseProduct):
     def __init__(self: Any, name: str, description: str, price: float, quantity: int) -> None:
+        if quantity == 0:
+            raise ValueError("Товар с нулевым количеством не может быть добавлен")
         self.name = name
         self.description = description
         self.__price = price
@@ -149,6 +151,15 @@ class Category:
 
     def __str__(self: Any) -> str:
         return f"{self.name}, количество продуктов: {self.product_amount} шт."
+
+    def middle_price(self: Any) -> Any:
+        res = 0
+        for i in self.__products:
+            res += i.price * i.quantity
+        try:
+            return round(res / self.total(), 2)
+        except ZeroDivisionError:
+            return 0
 
 
 ########################################################################

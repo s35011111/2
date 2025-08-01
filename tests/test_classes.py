@@ -6,7 +6,7 @@ from src.classes import Category, LawnGrass, Product, Smartphone
 
 product4 = Product('55" QLED 4K', "Фоновая подсветка", 123000.0, 7)
 product3 = Product("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5)
-product5 = Product("", "", 0.0, 0)
+product5 = Product("", "", 0.0, 1)
 category1 = Category(
     "Телевизоры",
     "Современный телевизор, который позволяет наслаждаться просмотром, станет вашим другом и помощником",
@@ -16,7 +16,7 @@ smartphone1 = Smartphone(
     "Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5, 95.5, "S23 Ultra", 256, "Серый"
 )
 grass1 = LawnGrass("Газонная трава", "Элитная трава для газона", 500.0, 20, "Россия", "7 дней", "Зеленый")
-empty_obj = Product("", "", 0.0, 0)
+empty_obj = Product("", "", 0.0, 1)
 
 
 def test_Product() -> None:
@@ -26,17 +26,16 @@ def test_Product() -> None:
     assert obj.description == "256GB, Серый цвет, 200MP камера"
     assert obj.price == 180000.0
     assert obj.quantity == 5
-    assert empty_obj.name == ""
-    assert empty_obj.description == ""
-    assert empty_obj.price == 0.0
-    assert empty_obj.quantity == 0
+    with pytest.raises(ValueError) as error:
+        empty_obj_ = Product("", "", 0.0, 0)
+    assert "Товар с нулевым количеством не может быть добавлен" in str(error.value)
 
 
 def test_product_pricesetter() -> None:
     empty_obj.price = 10.0
-    assert str(empty_obj) == ", 10.0 руб. Остаток: 0 шт."
+    assert str(empty_obj) == ", 10.0 руб. Остаток: 1 шт."
     empty_obj.price = -10.0
-    assert str(empty_obj) == ", 10.0 руб. Остаток: 0 шт."
+    assert str(empty_obj) == ", 10.0 руб. Остаток: 1 шт."
 
 
 def test_Category() -> None:
@@ -84,7 +83,7 @@ def test_new_product() -> None:
 def test_product_str() -> None:
     assert str(product3) == "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт."
     assert str(product4) == '55" QLED 4K, 123000.0 руб. Остаток: 7 шт.'
-    assert str(product5) == ", 0.0 руб. Остаток: 0 шт."
+    assert str(product5) == ", 0.0 руб. Остаток: 1 шт."
 
 
 def test_category_str() -> None:
@@ -126,3 +125,7 @@ def test_ProductMixin(capsys: Any) -> None:
     product2 = Product("Iphone 15", "512GB, Gray space", 210000.0, 8)
     captured = capsys.readouterr()
     assert captured.out == "Product(Iphone 15, 512GB, Gray space, 210000.0, 8)\n"
+
+
+def test_middle_price() -> None:
+    assert category1.middle_price() == 107626.25
